@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server'; import { getStudentSession } from '@/lib/session'; import { adminDb } from '@/lib/supabase';
+export async function GET(){const s=await getStudentSession();if(!s)return NextResponse.json({error:'unauthorized'},{status:401});const {data}=await adminDb().from('students').select('id,student_id,name_km,name_en,grade,class_name').eq('id',s.sid).single();return NextResponse.json({student:data});}
